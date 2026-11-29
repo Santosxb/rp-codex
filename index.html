@@ -85,6 +85,11 @@ img.inl{display:block;max-width:100%;border-radius:12px;margin:10px auto;cursor:
 .live{display:grid;gap:12px}.live>.box{min-width:0}.live .item select{margin-top:6px}#notes{min-height:280px}
 @media(min-width:1000px){#app:has(.live){max-width:1400px}.live{grid-template-columns:1fr 1.25fr 1fr;align-items:start}}
 .timeline{list-style:none;padding:0;margin:0 0 0 14px;border-left:3px solid var(--tc)}.timeline li{position:relative;padding:0 0 18px 22px}.when{position:absolute;left:-17px;top:0;min-width:31px;height:31px;border-radius:99px;background:var(--tc);color:var(--bg);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;padding:0 4px}.ev{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;overflow-wrap:anywhere}.ev p{margin:4px 0}.evt{font-weight:700;text-align:left}.ev img.inl{max-height:220px}.diff b{font-size:1.3rem;color:var(--tc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:10px 0}.stat{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:8px;cursor:pointer;font:inherit}.stat b{display:block;font:700 1.6rem var(--ft);color:var(--tc)}.stat span{font-size:.8rem}.stat.on{border:2px solid var(--tc)}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.rec{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;animation:in .25s ease-out;overflow-wrap:anywhere;min-width:0}.rec .row{margin-top:auto}.rec .btn{padding:5px 10px;font-size:.82rem}.rec-h{display:flex;gap:10px;align-items:center}.th.ini{display:flex;align-items:center;justify-content:center;background:var(--tc);color:var(--bg);font-weight:700}
+.badge{display:inline-block;border:1px solid var(--mut);border-radius:99px;padding:1px 9px;font-size:.75rem;font-weight:700;color:var(--mut)}.badge.b1{border-color:#1a9d4b;color:var(--fg);background:#1a9d4b33}.badge.b2{border-color:#d99a00;color:var(--fg);background:#d99a0033}.badge.b4{border-color:#3b82c4;color:var(--fg);background:#3b82c433}
+.why{padding-left:18px;margin:10px 0;font-size:.85rem}.why li{margin:3px 0}.moves{list-style:none;padding:0 0 0 14px;margin:8px 0;border-left:3px solid var(--tc)}.moves li{margin:0 0 12px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.rec{animation:none}}
 .warn{border:2px solid #d99a00;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.warn .btn{margin-right:6px;--tc:var(--ac)}
 </style></head><body><div id="app"><p class="hint">Carregando…</p></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -97,7 +102,7 @@ function ty(k,c,n,h,title,links,extra){return Object.assign({k:k,c:c,n:n,h:h,f:[
 var MUS=["musica","Link de música ou playlist","u"];
 var T=[
 ty("hist","mundo","História",265,["titulo","Título"],[["ordem","Ordem cronológica (número)","n"],["pers","Personagens envolvidos","m:char"],["cids","Cidades envolvidas","m:city"],["nacs","Nações envolvidas","m:nation"],MUS],{s:"ordem"}),
-ty("char","mundo","Personagens",330,["nome","Nome"],[["raca","Raça","s:race"],["classe","Classificação","s:class"],["poder","Escala de poder","s:power"],["grupos","Grupos e organizações","m:group"],["armas","Armas e equipamentos","m:weapon"],["cidade","Cidade","s:city"],["nacao","Nação","s:nation"],["status","Status","o:Vivo,Morto,Desaparecido"],["morte","Morreu no evento","s:hist"],["magias","Magias da árvore","m:skill"],["pai","Pai","s:char"],["mae","Mãe","s:char"],["conjuges","Casamentos / cônjuges","m:char"],["linhagem","Família / linhagem","t"],MUS]),
+ty("char","mundo","Personagens",330,["nome","Nome"],[["raca","Raça","s:race"],["classe","Classificação","s:class"],["poder","Escala de poder","s:power"],["grupos","Grupos e organizações","m:group"],["armas","Armas e equipamentos","m:weapon"],["cidade","Cidade","s:city"],["nacao","Nação","s:nation"],["status","Status","o:Vivo,Morto,Desaparecido"],["profissao","Profissão","t"],["cadastro","Situação cadastral","o:Ativo,Em revisão,Arquivado,Disponível para associação"],["morte","Morreu no evento","s:hist"],["magias","Magias da árvore","m:skill"],["pai","Pai","s:char"],["mae","Mãe","s:char"],["conjuges","Casamentos / cônjuges","m:char"],["linhagem","Família / linhagem","t"],MUS]),
 ty("race","mundo","Raças",150,["nome","Nome"],[["origem","Origem","s:city"]]),
 ty("group","mundo","Grupos e Organizações",200,["nome","Nome"],[["lider","Líder","s:char"],["sede","Sede","s:city"],["nacao","Nação","s:nation"]]),
 ty("city","mundo","Cidades e Vilas",42,["nome","Nome"],[["nacao","Nação","s:nation"],["pop","População","t"],MUS]),
@@ -132,7 +137,7 @@ var CATS=[["mundo","🌍 Mundo"],["jogo","🎲 Jogo"],["regras","📜 Regras e s
 var TL=[
 {k:"live",c:"jogo",n:"🎬 Modo sessão",h:190},{k:"encounter",c:"jogo",n:"🐉 Encontros",h:10},{k:"dice",c:"jogo",n:"🎲 Dados",h:260},{k:"combat",c:"jogo",n:"⚔ Combate",h:0},{k:"timeline",c:"mapas",n:"🕰 Linha do tempo",h:265},{k:"mapv",c:"mapas",n:"📍 Mapa do mundo",h:90},{k:"gallery",c:"tools",n:"🖼 Galeria",h:300},{k:"worlds",c:"tools",n:"🌐 Mundos",h:210},{k:"fields",c:"tools",n:"🧩 Campos",h:45},{k:"backup",c:"tools",n:"💾 Backup e offline",h:150},
 {k:"graph",c:"mapas",n:"🕸 Relações",h:280},{k:"family",c:"mapas",n:"🌳 Genealogia",h:30},{k:"org",c:"social",n:"🏛 Organograma",h:215},{k:"repm",c:"social",n:"⚖ Reputação",h:345},{k:"skills",c:"mapas",n:"✨ Árvore de magias",h:280},{k:"charts",c:"mapas",n:"📊 Gráficos",h:200},{k:"invv",c:"economia",n:"🎒 Inventários",h:130},
-{k:"gen",c:"tools",n:"🎲 Geradores",h:170},{k:"check",c:"tools",n:"✅ Verificador",h:140},{k:"log",c:"tools",n:"🕘 Histórico",h:230},{k:"forgot",c:"tools",n:"💤 Esquecidos",h:260},{k:"intro",c:"tools",n:"📖 Resumo para jogador",h:190},{k:"theme",c:"tools",n:"🎨 Tema",h:310}];
+{k:"gen",c:"tools",n:"🎲 Geradores",h:170},{k:"check",c:"tools",n:"✅ Verificador",h:140},{k:"log",c:"tools",n:"🕘 Histórico",h:230},{k:"reint",c:"tools",n:"Reintegrar",h:260,hidden:true},{k:"forgot",c:"tools",n:"🗂 Central de personagens",h:260},{k:"intro",c:"tools",n:"📖 Resumo para jogador",h:190},{k:"theme",c:"tools",n:"🎨 Tema",h:310}];
 var VIEWS={};
 var TK={};T.forEach(function(t){TK[t.k]=t});
 
@@ -202,7 +207,7 @@ function changed(t,a,b){return t.f.filter(function(f){return !same(a[f[0]],b[f[0
 function update(k,id,values){var t=TK[k],r=find(k,id);if(!r)return;var next=Object.assign({},r,values),ch=changed(t,r,next);if(!ch.length)return;var before=clone(r),e={k:k,id:id,a:"edit",label:nm(r,t),fields:ch.map(function(f){return f[0]})};
  if(same(r.img,next.img)){delete before.img;e.keepImg=true}e.before=before;e.after={};if(ch.some(function(f){return f[2]==="d"}))e.after.desc=clone(next.desc||[]);ch.forEach(function(f){if(f[2]!=="i"&&f[2]!=="d")e.after[f[0]]=clone(next[f[0]]==null?"":next[f[0]])});
  var old=nm(r,t);Object.assign(r,values);r._u=Date.now();logChange(e);if(!t.title)renameLinks(old,nm(r,t))}
-function create(k,o){o.id=o.id||uid();migrate(k,o);externalize(o);o._u=Date.now();S[k].push(o);return o}
+function create(k,o){o.id=o.id||uid();migrate(k,o);externalize(o);o._u=Date.now();if(!o._c)o._c=o._u;S[k].push(o);return o}
 function remove(t,id){var r=find(t.k,id);if(!r)return;var refs=[],gone=[],affected=[];
  S[t.k]=S[t.k].filter(function(x){return x.id!==id});
  T.forEach(function(t2){S[t2.k].forEach(function(x){var hit=false;t2.f.forEach(function(f){if(f[2]==="s:"+t.k&&x[f[0]]===id){x[f[0]]="";refs.push([t2.k,x.id,f[0],false]);hit=true}if(f[2]==="m:"+t.k&&Array.isArray(x[f[0]])&&x[f[0]].indexOf(id)>-1){x[f[0]]=x[f[0]].filter(function(y){return y!==id});refs.push([t2.k,x.id,f[0],true]);hit=true}});if(hit)affected.push([t2,x])})});
@@ -261,7 +266,7 @@ function view(t){var r=find(t.k,V.id);if(!r){V.mode="list";return list(t)}
   else if(k==="u"){var u=safeUrl(v);b.appendChild(u?h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},"▶ Abrir música / playlist"):h("p",{class:"tx",text:String(v)}))}
   else b.appendChild(rich(v))});
  extras(t,r,b);
- if(t.k==="map")b.appendChild(mapBoard(r));if(t.k==="char")b.appendChild(barsSection(r));
+ if(t.k==="map")b.appendChild(mapBoard(r));if(t.k==="char")b.appendChild(recordBox(r));if(t.k==="char")b.appendChild(barsSection(r));
  var refs={};T.forEach(function(t2){S[t2.k].forEach(function(r2){if(t2.k===t.k&&r2.id===r.id)return;var label=[];t2.f.forEach(function(f){var k=f[2];if((k==="s:"+t.k&&r2[f[0]]===r.id)||(k==="m:"+t.k&&Array.isArray(r2[f[0]])&&r2[f[0]].indexOf(r.id)>-1))label.push(f[1])});if(mentions(r2,t2).some(function(x){return x[0]===t.k&&x[1]===r.id}))label.push("Citado no texto");if(label.length)(refs[t2.k]=refs[t2.k]||[]).push([t2.k,r2.id,label.join(", ")])})});
  Object.keys(refs).forEach(function(k){b.appendChild(h("div",{class:"fl",text:"Aparece em: "+TK[k].n}));b.appendChild(chips(refs[k]))});
  var vs=S._hist.filter(function(e){return e.k===t.k&&e.id===r.id}).reverse();
@@ -305,7 +310,7 @@ function readImg(file,cb,max){max=max||800;var fr=new FileReader();fr.onerror=fu
 /* ========== 8. Backup / importação ========== */
 function showTxt(s,t){var m=$("msg");m.textContent="";m.appendChild(h("p",{class:"hint",text:t||"Copie o texto abaixo:"}));var ta=textBox(s);m.appendChild(ta);ta.select()}
 function exp(){var s=JSON.stringify(S),f="rp-codex-"+(norm(S._w).replace(/[^a-z0-9]+/g,"-")||"mundo")+"-"+new Date().toISOString().slice(0,10)+".json",w=META.cur;download(f,s,function(){showTxt(s,"Copie e guarde em um arquivo .json:")},function(){if(w!==META.cur)return;S._backupAt=Date.now();S._dirty=0;S._dirtyAt=0;persist();render();toast("Backup exportado.")})}
-function mergeIn(o){var n=0;if(isObj(o._imgs))Object.keys(o._imgs).forEach(function(k){if(isData(o._imgs[k])&&!S._imgs[k])S._imgs[k]=o._imgs[k]});mergeExtras(o);T.forEach(function(t){(Array.isArray(o[t.k])?o[t.k]:[]).forEach(function(r){if(!isObj(r))return;migrate(t.k,r);fixRec(t,r);externalize(r);var i=S[t.k].findIndex(function(x){return x.id===r.id});if(i>-1){var vals={};t.f.forEach(function(f){if(f[0] in r)vals[f[0]]=r[f[0]]});update(t.k,r.id,vals);if("fav" in r)S[t.k][i].fav=r.fav;if(Array.isArray(r.marks))S[t.k][i].marks=r.marks;if(Array.isArray(r.bars))S[t.k][i].bars=r.bars}else S[t.k].push(r);n++})});if(typeof o._w==="string"&&!S._w)S._w=o._w;if(typeof o._theme==="string"&&!S._theme)S._theme=o._theme;if(Array.isArray(o._hist)&&!S._hist.length)S._hist=o._hist.filter(isObj);normalize();save();return n}
+function mergeIn(o){var n=0;if(isObj(o._imgs))Object.keys(o._imgs).forEach(function(k){if(isData(o._imgs[k])&&!S._imgs[k])S._imgs[k]=o._imgs[k]});mergeExtras(o);T.forEach(function(t){(Array.isArray(o[t.k])?o[t.k]:[]).forEach(function(r){if(!isObj(r))return;migrate(t.k,r);fixRec(t,r);externalize(r);var i=S[t.k].findIndex(function(x){return x.id===r.id});if(i>-1){var vals={};t.f.forEach(function(f){if(f[0] in r)vals[f[0]]=r[f[0]]});update(t.k,r.id,vals);if("fav" in r)S[t.k][i].fav=r.fav;if(Array.isArray(r.marks))S[t.k][i].marks=r.marks;if(Array.isArray(r.bars))S[t.k][i].bars=r.bars;if(Array.isArray(r.reint))S[t.k][i].reint=r.reint}else S[t.k].push(r);n++})});if(typeof o._w==="string"&&!S._w)S._w=o._w;if(typeof o._theme==="string"&&!S._theme)S._theme=o._theme;if(Array.isArray(o._hist)&&!S._hist.length)S._hist=o._hist.filter(isObj);normalize();save();return n}
 function impFile(file){var rd=new FileReader();rd.onload=function(){var n;try{var o=JSON.parse(String(rd.result).replace(/^﻿/,""));if(!isObj(o))throw 0;n=mergeIn(o)}catch(e){$("msg").textContent="Arquivo inválido. Precisa ser um JSON.";return}H=[];render();$("msg").textContent=n+" item(ns) importado(s)."};rd.readAsText(file)}
 function bulk(k,txt){var t=TK[k],n=0,fs=[t.f[0],DESC];txt.split("\n").forEach(function(l){l=l.trim();if(!l)return;var p=[],cur="",depth=0;for(var i=0;i<l.length;i++){if(l.substr(i,2)==="[["){depth++;cur+="[[";i++;continue}if(l.substr(i,2)==="]]"){depth=Math.max(0,depth-1);cur+="]]";i++;continue}if(l[i]==="|"&&!depth){p.push(cur);cur=""}else cur+=l[i]}p.push(cur);var r={};fs.forEach(function(f,i){var v=i?p.slice(1).join(" | ").trim():(p[i]||"").trim();if(v)r[f[0]]=i?[{t:"txt",v:v}]:v});if(!r[t.f[0][0]])return;create(k,r);n++});save();return n}
 function kindTxt(f){var k=f[2];return k==="t"?"texto":k==="d"?"lista de blocos de texto: [{\"t\":\"txt\",\"v\":\"...\"}]":k==="n"?"número":k==="u"?"link http":k==="i"?"(imagem: omita)":k.indexOf("s:")===0?"id de um item de "+k.slice(2):k.indexOf("m:")===0?"lista de ids de itens de "+k.slice(2):"um destes: "+k.slice(2)}
@@ -651,7 +656,7 @@ function dbGet(k){if(!DB)return new Promise(function(ok){var v=null;try{v=JSON.p
 function setErr(v){saveErr=v;var s=$("status");if(s&&v){s.className="err";s.textContent="Não foi possível salvar! Exporte um backup agora."}}
 function dbPut(k,v){return new Promise(function(ok){function bad(){setErr(true);ok(false)}
  if(!DB){for(;;){try{localStorage.setItem(lsKey(k),JSON.stringify(v));saveErr=false;return ok(true)}catch(e){if(v&&v._hist&&v._hist.length)v._hist.splice(0,Math.ceil(v._hist.length/2));else return bad()}}}
- try{var tx=DB.transaction("kv","readwrite");if(v===undefined)tx.objectStore("kv").delete(k);else tx.objectStore("kv").put(v,k);tx.oncomplete=function(){saveErr=false;ok(true)};tx.onabort=tx.onerror=bad}catch(e){bad()}})}
+ try{var tx=DB.transaction("kv","readwrite");if(v===undefined)tx.objectStore("kv").delete(k);else tx.objectStore("kv").put(v,k);tx.oncomplete=function(){saveErr=false;ok(true)};tx.onabort=tx.onerror=bad;if(tx.commit)tx.commit()}catch(e){bad()}})}
 var pending=Promise.resolve();
 function persist(){if(!META.cur)return pending;var id=META.cur;pending=dbPut("w:"+id,S).then(function(r){if(r&&bc)bc.postMessage(id);return r});return pending}
 var lastCount=0;
@@ -662,7 +667,7 @@ function fixRec(t,r){if(!r.id)r.id=uid();r.id=String(r.id);if(typeof r.desc==="s
  t.f.forEach(function(f){var key=f[0],k=f[2],v=r[key];if(v==null)return;
   if(k==="d")r[key]=(Array.isArray(v)?v:[]).filter(function(b){return isObj(b)&&(b.t==="txt"&&typeof b.v==="string"||b.t==="img"&&typeof b.src==="string")});
   else if(k.indexOf("m:")===0)r[key]=(Array.isArray(v)?v:[v]).filter(function(x){return typeof x==="string"&&x});else if(typeof v==="object")r[key]=Array.isArray(v)?v.join(", "):""});
- if(Array.isArray(r.marks))r.marks=r.marks.filter(isObj);if(t.k==="char"&&r.bars)r.bars=fixBars(r.bars);return r}
+ if(Array.isArray(r.marks))r.marks=r.marks.filter(isObj);if(t.k==="char"&&r.bars)r.bars=fixBars(r.bars);if(r.reint)r.reint=fixReint(r.reint);if(r.okReasons&&!Array.isArray(r.okReasons))delete r.okReasons;return r}
 function cleanFields(o){var out={};if(isObj(o))Object.keys(o).forEach(function(k){if(BASE[k]&&Array.isArray(o[k]))out[k]=o[k].filter(function(x){return isObj(x)&&/^x_\w+$/.test(x.key)&&typeof x.label==="string"&&(x.type==="t"||x.type==="n")})});return out}
 function applyFields(){T.forEach(function(t){t.f=BASE[t.k].concat(((S._fields||{})[t.k]||[]).map(function(x){return [x.key,x.label,x.type,"Campos personalizados"]}))})}
 function normalize(){if(!isObj(S))S={};if(!isObj(S._imgs))S._imgs={};S._fields=cleanFields(S._fields);applyFields();
@@ -832,7 +837,7 @@ function genEnredo(){var T0=ENR[ENO.tema]||ENR[pick(Object.keys(ENR))],used={};
  function person(){return genName(pick(["pt","en","es","it","no","ce","elf"]),"x")}
  function place(){return pick(["Porto","Vila","Forte","Vale"])+" "+pick(["das Garças","Cinzento","do Norte","da Ponte","Dourado","das Brumas"])}
  function fac(){return pick(["Guarda Cinzenta","Liga do Sal","Ordem do Lampião","Casa Varen","Irmandade da Maré","Conselho das Sete Portas"])}
- var alive=function(c){return !isDead(c)};
+ var alive=function(c){return !isDead(c)&&!isArchived(c)};
  var x={heroi:take("char",person,alive),vilao:take("char",person,alive),aliado:take("char",person,alive),local:take("city",place),local2:take("city",place),faccao:take("group",fac),faccao2:take("group",fac)},obj=pick(T0.obj);
  x.obj=obj;x.obj_baixo=obj;x.obj_cap=cap(obj);
  function fill(s){return cap(s.replace(/\{(\w+)\}/g,function(_,k){return x[k]}))}
@@ -934,5 +939,97 @@ VIEWS.encounter=function(){var w=panel("Criador de encontros","Monte a luta com 
  if(EN.scene)w.appendChild(h("div",{class:"item"},h("p",{class:"tx",text:EN.scene})));
  w.appendChild(h("div",{class:"row"},[btn("⚔ Enviar para o combate",function(){var n=sendCombat();EN.list=[];EN.scene="";tool("live");toast(n+" criatura(s) no combate.")},"pri"),btn("Sortear cenário",function(){EN.scene=scene();render()}),btn("Limpar",function(){EN.list=[];EN.scene="";render()})]));return w};
 function scene(){return "Cenário: "+cap(pick(TERR))+".\nComplicação: "+pick(COMP)+".\nObjetivo possível: "+pick(ALVO)+"."}
+/* ========== 40. Central de personagens (recuperação e reintegração) ========== */
+var CAD=["Ativo","Em revisão","Arquivado","Disponível para associação"];
+var WHY={revisao:["Em revisão","Marcado para revisão."],inconsistencia:["Inconsistência","O verificador encontrou um problema."],nunca:["Nunca utilizado","Nenhuma outra ficha usa ou cita este personagem."],incompleto:["Incompleto","Faltam partes da ficha. Isso não significa abandono."],contexto:["Sem contexto","Sem profissão, grupo, cargo, cidade ou nação."],parado:["Sem atualização","A ficha não é alterada há muito tempo."],sumido:["Fora das histórias recentes","Não aparece nos últimos eventos."]};
+var DISMISS=["nunca","incompleto","contexto","parado","sumido"];
+function isArchived(c){return c.cadastro==="Arquivado"}
+function usedSet(){var u={};T.forEach(function(t){S[t.k].forEach(function(r){function mark(id){if(id&&!(t.k==="char"&&id===r.id))u[id]=1}
+ t.f.forEach(function(f){if(f[2]==="s:char")mark(r[f[0]]);if(f[2]==="m:char")(r[f[0]]||[]).forEach(mark)});mentions(r,t).forEach(function(x){if(x[0]==="char")mark(x[1])});
+ if(t.k==="char"&&(r.pai||r.mae||(r.conjuges||[]).length))u[r.id]=1})});return u}
+function missingInfo(c){var m=[];if(!imgOf(c,TK.char))m.push("imagem");if(!descOf(c,true).trim()&&!(c.desc||[]).some(function(b){return b.t==="img"}))m.push("descrição");if(!find("race",c.raca))m.push("raça");return m}
+function hasContext(c){return !!(String(c.profissao||"").trim()||(c.grupos||[]).some(function(g){return find("group",g)})||find("city",c.cidade)||find("nation",c.nacao)||S.role.some(function(r){return r.pers===c.id}))}
+function staleDays(){return S._stale==null?90:Number(S._stale)}
+function classify(){var used=usedSet(),probs=problems(),quiet={},days=staleDays();forgotten(FG.n,false).forEach(function(x){if(x.ev)quiet[x.c.id]=x.why});
+ return S.char.map(function(c){var why=[];function add(code,detail){if(DISMISS.indexOf(code)>-1&&(c.okReasons||[]).indexOf(code)>-1&&(c._u||0)<=(c.okAt||0))return;why.push({code:code,detail:detail||WHY[code][1]})}
+  if(c.cadastro==="Em revisão")add("revisao");
+  var p=probs.filter(function(p){return p.l!=="info"&&p.r.some(function(x){return x[0]==="char"&&x[1]===c.id})});if(p.length)add("inconsistencia",p.map(function(x){return x.m}).join(" "));
+  if(!used[c.id])add("nunca");
+  var m=missingInfo(c);if(m.length)add("incompleto","Falta: "+m.join(", ")+". Isso não significa abandono.");
+  if(!hasContext(c))add("contexto");
+  if(days&&c._u&&Date.now()-c._u>days*864e5)add("parado","Última alteração há "+Math.floor((Date.now()-c._u)/864e5)+" dias.");
+  if(quiet[c.id])add("sumido",quiet[c.id]);
+  return {c:c,why:why}})}
+var CE={tab:"fila",why:"",q:""};
+function dateTxt(ts){return ts?new Date(ts).toLocaleString("pt-BR"):"não registrada"}
+function badge(c){var s=c.cadastro||"Situação não definida";return h("span",{class:"badge b"+(CAD.indexOf(c.cadastro)+1),text:s})}
+function setCad(c,v){update("char",c.id,{cadastro:v});save();render();toast(nm(c,TK.char)+": "+(v||"situação não definida")+".")}
+function openReint(id){go({t:"reint",mode:"list",id:null,q:"",focus:id})}
+VIEWS.forgot=function(){var w=panel("Central de personagens","Revise, recupere e reintegre registros. Cada motivo é explicado, e nada é marcado como abandonado automaticamente."),all=classify();
+ var groups={fila:all.filter(function(x){return !isArchived(x.c)&&x.why.length}),revisao:all.filter(function(x){return x.c.cadastro==="Em revisão"}),disp:all.filter(function(x){return x.c.cadastro==="Disponível para associação"}),arq:all.filter(function(x){return isArchived(x.c)}),reint:all.filter(function(x){return (x.c.reint||[]).length})};
+ var tabs=h("div",{class:"stats"});[["fila","Para revisar"],["revisao","Em revisão"],["disp","Disponíveis"],["arq","Arquivados"],["reint","Reintegrados"]].forEach(function(p){tabs.appendChild(h("button",{type:"button",class:"stat"+(CE.tab===p[0]?" on":""),"aria-pressed":String(CE.tab===p[0]),onclick:function(){CE.tab=p[0];CE.why="";render()}},[h("b",{text:String(groups[p[0]].length)}),h("span",{text:p[1]})]))});w.appendChild(tabs);
+ var base=groups[CE.tab],present=Object.keys(WHY).filter(function(k){return base.some(function(x){return x.why.some(function(y){return y.code===k})})});if(present.indexOf(CE.why)<0)CE.why="";
+ var res=h("div",{class:"cards"});
+ w.appendChild(h("div",{class:"bar"},[h("input",{type:"search",id:"cq",placeholder:"Filtrar por nome…",value:CE.q,oninput:function(){CE.q=this.value;paint()}}),sel([["","Todos os motivos"]].concat(present.map(function(k){return [k,WHY[k][0]]})),CE.why,function(v){CE.why=v;paint()})]));
+ var cfg=h("details",{},[h("summary",{text:"Critérios usados"}),h("div",{class:"bar"},[sel([["30","Sem atualização: 30 dias"],["90","Sem atualização: 90 dias"],["180","Sem atualização: 180 dias"],["365","Sem atualização: 1 ano"],["0","Não considerar a data"]],String(staleDays()),function(v){S._stale=Number(v);save();render()}),sel([["3","Fora dos últimos 3 eventos"],["5","Fora dos últimos 5 eventos"],["10","Fora dos últimos 10 eventos"]],String(FG.n),function(v){FG.n=Number(v);render()})])]);
+ Object.keys(WHY).forEach(function(k){cfg.appendChild(h("p",{class:"sm"},[h("b",{text:WHY[k][0]+": "}),WHY[k][1]]))});cfg.appendChild(h("p",{class:"sm",text:"Dono da ficha, reivindicação e aprovação dependem de contas (Discord) e de um servidor. Ainda não estão disponíveis."}));w.appendChild(cfg);
+ function card(x){var c=x.c,u=imgOf(c,TK.char),a=h("article",{class:"rec"});
+  a.appendChild(h("div",{class:"rec-h"},[u?h("img",{class:"th",src:u,alt:""}):h("span",{class:"th ini","aria-hidden":"true",text:Array.from(nm(c,TK.char)).slice(0,2).join("").toUpperCase()}),h("div",{},[h("b",{text:nm(c,TK.char)}),h("div",{},badge(c)),h("span",{class:"sm",text:"Atualizado: "+dateTxt(c._u)})])]));
+  var ul=h("ul",{class:"why"});x.why.forEach(function(y){ul.appendChild(h("li",{},[h("b",{text:WHY[y.code][0]+": "}),y.detail]))});if(x.why.length)a.appendChild(ul);
+  var acts=h("div",{class:"row"},[btn("Abrir ficha",function(){openRec("char",c.id)}),isArchived(c)?btn("Reativar",function(){setCad(c,"Ativo")},"pri"):btn("Reintegrar personagem",function(){openReint(c.id)},"pri")]);
+  if(!isArchived(c)){if(c.cadastro!=="Em revisão")acts.appendChild(btn("Marcar em revisão",function(){setCad(c,"Em revisão")}));
+   var ar=btn("Arquivar",function(){if(armed!=="a"+c.id){armed="a"+c.id;ar.textContent="Confirmar arquivamento";return}setCad(c,"Arquivado")});acts.appendChild(ar);
+   var can=x.why.filter(function(y){return DISMISS.indexOf(y.code)>-1});if(can.length)acts.appendChild(btn("Está tudo certo",function(){c.okAt=Date.now();c.okReasons=can.map(function(y){return y.code});save();render();toast("Avisos dispensados até a ficha ser alterada.")}))}
+  a.appendChild(acts);return a}
+ function paint(){res.textContent="";var q=norm(CE.q),l=base.filter(function(x){return (!q||norm(nm(x.c,TK.char)+" "+(x.c._apelido||"")).indexOf(q)>-1)&&(!CE.why||x.why.some(function(y){return y.code===CE.why}))});
+  l.sort(function(a,b){return (b.c.cadastro==="Em revisão")-(a.c.cadastro==="Em revisão")||b.why.length-a.why.length||nm(a.c,TK.char).localeCompare(nm(b.c,TK.char),"pt-BR")});
+  if(!l.length){res.appendChild(empty(S.char.length?"Nenhum registro nesta lista.":"Nenhum personagem cadastrado."));return}l.forEach(function(x){res.appendChild(card(x))})}
+ w.appendChild(res);paint();return w};
+var RT={id:""};
+VIEWS.reint=function(){var c=find("char",V.focus);if(!c){var e=panel("Reintegrar personagem");e.appendChild(empty("Personagem não encontrado."));e.appendChild(btn("Abrir a central",function(){tool("forgot")}));return e}
+ var w=panel("Reintegrar: "+nm(c,TK.char),"Revise o que existe, complete o que for preciso e registre a reintegração."),x=classify().filter(function(y){return y.c.id===c.id})[0],t=TK.char;
+ w.appendChild(h("div",{class:"row top"},[btn("← Voltar",back),btn("Ficha completa",function(){openRec("char",c.id)}),btn("Editar ficha",function(){go({t:"char",mode:"form",id:c.id,q:"",focus:""})})]));
+ w.appendChild(badge(c));
+ w.appendChild(h("h3",{text:"1. Situação atual"}));
+ if(x.why.length){var ul=h("ul",{class:"why"});x.why.forEach(function(y){ul.appendChild(h("li",{},[h("b",{text:WHY[y.code][0]+": "}),y.detail]))});w.appendChild(ul)}else w.appendChild(h("p",{class:"hint",text:"Nenhuma pendência encontrada."}));
+ w.appendChild(h("p",{class:"sm",text:"Proprietário: nenhum registrado (contas ainda não estão disponíveis)."}));
+ w.appendChild(h("p",{class:"sm",text:"Criado em: "+dateTxt(c._c)+" · Última atualização: "+dateTxt(c._u)}));
+ var d=h("details",{},h("summary",{text:"2. Dados, história e relacionamentos"})),u=imgOf(c,t);if(u)d.appendChild(h("img",{class:"pic",src:u,alt:""}));
+ (c.desc||[]).forEach(function(b){if(b.t==="img"){if(src(b.src))d.appendChild(h("img",{class:"inl",src:src(b.src),alt:b.cap||""}))}else d.appendChild(rich(b.v))});
+ t.f.forEach(function(f){var v=c[f[0]],k=f[2];if(f[0]==="nome"||k==="i"||k==="d"||v==null||v===""||Array.isArray(v)&&!v.length)return;d.appendChild(h("div",{class:"sm"},[h("b",{text:f[1]+": "}),show(f,v)]))});
+ var rels=S.rel.filter(function(r){return r.de===c.id||r.para===c.id});d.appendChild(h("div",{class:"fl",text:"Relações ("+rels.length+")"}));if(rels.length)d.appendChild(chips(rels.map(function(r){return ["rel",r.id]})));
+ var ev=appearances()[c.id]||[];d.appendChild(h("div",{class:"fl",text:"Histórias ("+ev.length+")"}));if(ev.length)d.appendChild(chips(ev.map(function(e){return ["hist",e.id]})));
+ S._hist.filter(function(e){return e.k==="char"&&e.id===c.id}).reverse().forEach(function(e){d.appendChild(logEntry(e))});w.appendChild(d);
+ var miss=missingInfo(c);if(!hasContext(c))miss.push("profissão, grupo, cidade ou nação");if(!S.rel.some(function(r){return r.de===c.id||r.para===c.id}))miss.push("relações");
+ w.appendChild(h("h3",{text:"3. Completar e atualizar"}));w.appendChild(h("p",{class:"hint",text:miss.length?"Ainda não informado: "+miss.join(", ")+". Preencha só o que for verdadeiro.":"Os principais dados estão preenchidos."}));
+ function field(label,el){w.appendChild(h("label",{class:"sm lab"},[label,el]));return el}
+ var prof=field("Profissão",h("input",{value:c.profissao||"",id:"rprof"}));
+ var grp=field("Entrar em uma organização",sel(opts("group","— não adicionar —").filter(function(o){return (c.grupos||[]).indexOf(o[0])<0}),""));
+ var city=field("Cidade",sel(opts("city","— nenhuma —"),find("city",c.cidade)?c.cidade:""));
+ var nat=field("Nação",sel(opts("nation","— nenhuma —"),find("nation",c.nacao)?c.nacao:""));
+ var other=field("Criar relação com",sel(opts("char","— nenhuma —").filter(function(o){return o[0]!==c.id}),""));
+ var tipo=field("Tipo da relação",sel(OP.split(",").map(function(o){return [o,o]}),"Aliado"));
+ var evt=field("Incluir em um evento da História",sel(opts("hist","— nenhum —").filter(function(o){return !o[0]||(find("hist",o[0]).pers||[]).indexOf(c.id)<0}),""));
+ var mis=field("Incluir em uma missão",sel(opts("quest","— nenhuma —").filter(function(o){var q=find("quest",o[0]);return !o[0]||(q.pers||[]).indexOf(c.id)<0}),""));
+ var cad=field("Nova situação cadastral",sel(CAD.filter(function(s){return s!=="Arquivado"}).map(function(s){return [s,s]}),c.cadastro==="Disponível para associação"?c.cadastro:"Ativo"));
+ var note=field("O que foi feito e por quê (obrigatório)",h("textarea",{id:"rnote"}));var err=h("div",{class:"err",role:"alert"});w.appendChild(err);
+ w.appendChild(h("div",{class:"row"},btn("Concluir reintegração",function(){var text=note.value.trim();if(!text){err.textContent="Descreva o que foi feito.";note.focus();return}
+   var changes=[],vals={},before=x.why.map(function(y){return WHY[y.code][0]});
+   if(prof.value.trim()!==(c.profissao||"")){vals.profissao=prof.value.trim();changes.push("Profissão: "+(vals.profissao||"(removida)"))}
+   if(grp.value){vals.grupos=(c.grupos||[]).concat(grp.value);changes.push("Entrou em "+rn("group",grp.value))}
+   if(city.value!==(find("city",c.cidade)?c.cidade:"")){vals.cidade=city.value;changes.push("Cidade: "+(city.value?rn("city",city.value):"(nenhuma)"))}
+   if(nat.value!==(find("nation",c.nacao)?c.nacao:"")){vals.nacao=nat.value;changes.push("Nação: "+(nat.value?rn("nation",nat.value):"(nenhuma)"))}
+   if(cad.value!==c.cadastro){vals.cadastro=cad.value;changes.push("Situação: "+(c.cadastro||"não definida")+" → "+cad.value)}
+   update("char",c.id,vals);
+   if(other.value){if(S.rel.some(function(r){return r.de===c.id&&r.para===other.value&&r.tipo===tipo.value}))changes.push("Relação já existia com "+rn("char",other.value));else{create("rel",{de:c.id,para:other.value,tipo:tipo.value});changes.push(tipo.value+" com "+rn("char",other.value))}}
+   [["hist",evt],["quest",mis]].forEach(function(p){var r=find(p[0],p[1].value);if(!r)return;update(p[0],r.id,{pers:(r.pers||[]).concat(c.id)});changes.push("Incluído em "+nm(r,TK[p[0]]))});
+   c.reint=[{ts:Date.now(),note:text,changes:changes,before:before}].concat(c.reint||[]);c._u=Date.now();save();V={t:"char",mode:"view",id:c.id,q:"",focus:""};render();window.scrollTo(0,0);toast("Reintegração registrada.")},"pri")));
+ return w};
+function recordBox(c){var w=h("section",{class:"cadbox"},h("h3",{text:"🗂 Cadastro"}));
+ var s=sel([["","Situação não definida"]].concat(CAD.map(function(x){return [x,x]})),c.cadastro||"",function(v){setCad(c,v)});s.setAttribute("aria-label","Situação cadastral");
+ w.appendChild(h("div",{class:"bar"},[s,btn("Reintegrar personagem",function(){openReint(c.id)})]));
+ w.appendChild(h("p",{class:"sm",text:"Criado em: "+dateTxt(c._c)+" · Última atualização: "+dateTxt(c._u)}));
+ if((c.reint||[]).length){var l=h("ol",{class:"moves"});c.reint.forEach(function(r){l.appendChild(h("li",{},[h("b",{text:"Reintegração · "+dateTxt(r.ts)}),h("p",{class:"tx",text:r.note}),h("div",{class:"sm",text:(r.changes||[]).join(" · ")||"Sem mudanças nos dados."}),(r.before||[]).length?h("div",{class:"sm",text:"Pendências na época: "+r.before.join(", ")}):null]))});w.appendChild(l)}return w}
+function fixReint(l){return (Array.isArray(l)?l:[]).filter(isObj).map(function(r){return {ts:Number(r.ts)||0,note:String(r.note||""),changes:Array.isArray(r.changes)?r.changes.map(String):[],before:Array.isArray(r.before)?r.before.map(String):[]}})}
 window.ready=boot();
 </script></body></html>
